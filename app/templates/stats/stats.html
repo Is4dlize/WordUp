@@ -1,0 +1,208 @@
+{% extends "layout.html" %}
+
+{% block title %}Estadísticas — WordUp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/stats.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="stats-page">
+
+    <div class="stats-header">
+        <h1 class="page-title">📊 Estadísticas</h1>
+        <p class="page-sub">Tu progreso general en WordUp</p>
+        <a href="{{ url_for('main.export_progress') }}"
+           class="btn btn-outline">⬇ Exportar progreso</a>
+    </div>
+
+    <!-- Tarjetas globales -->
+    <div class="global-grid">
+        <div class="global-card">
+            <span class="g-icon">📝</span>
+            <span class="g-num">{{ total_palabras }}</span>
+            <span class="g-lbl">palabras totales</span>
+        </div>
+        <div class="global-card">
+            <span class="g-icon">✅</span>
+            <span class="g-num g-green">{{ total_dominadas }}</span>
+            <span class="g-lbl">dominadas (&ge;80%)</span>
+        </div>
+        <div class="global-card">
+            <span class="g-icon">📊</span>
+            <span class="g-num">{{ dominio_global }}%</span>
+            <span class="g-lbl">dominio global</span>
+        </div>
+        <div class="global-card">
+            <span class="g-icon">🎯</span>
+            <span class="g-num">{{ total_sesiones }}</span>
+            <span class="g-lbl">sesiones realizadas</span>
+        </div>
+    </div>
+
+    <!-- Barra de dominio global -->
+    <div class="global-dominio">
+        <div class="gd-header">
+            <span class="gd-title">Dominio global</span>
+            <span class="gd-pct">{{ dominio_global }}%</span>
+        </div>
+        <div class="gd-track">
+            <div class="gd-fill" style="width: {{ dominio_global }}%"></div>
+        </div>
+    </div>
+
+    <!-- Progreso por biblioteca -->
+    <section class="section">
+        <h2 class="section-title">Progreso por biblioteca</h2>
+        <div class="lib-progress-grid">
+            {% set icons = {'Básico':'🟢','Intermedio':'🟡','Avanzado':'🔴','Mis palabras':'⭐'} %}
+            {% for lib in libs_stats %}
+            <div class="lib-progress-card">
+                <div class="lp-header">
+                    <span class="lp-icon">{{ icons.get(lib.nombre, '📖') }}</span>
+                    <div class="lp-info">
+                        <span class="lp-nombre">{{ lib.nombre }}</span>
+                        <span class="lp-stats">
+                            {{ lib.total }} palabras &middot;
+                            {{ lib.sesiones }} sesión{{ 'es' if lib.sesiones != 1 else '' }}
+                        </span>
+                    </div>
+                    <span class="lp-pct">{{ lib.dominio }}%</span>
+                </div>
+                <div class="lp-track">
+                    <div class="lp-fill" style="width: {{ lib.dominio }}%"></div>
+                </div>
+                <div class="lp-footer">
+                    <span>{{ lib.dominadas }} dominadas</span>
+                    <a href="{{ url_for('main.library_detail', library_id=lib.id) }}"
+                       class="lp-link">Ver detalle →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="two-col">
+
+        <!-- Palabras más falladas -->
+        <section class="section">
+            <h2 class="section-title">
+                ❌ Palabras más difíciles
+                <span class="section-badge">top 10</span>
+            </h2>
+            {% if palabras_falladas %}
+            <div class="word-rank-list">
+                {% for word in palabras_falladas %}
+                <div class="word-rank-row">
+                    <div class="wr-info">
+                        <span class="wr-en">{{ word.english }}</span>
+                        <span class="wr-sep">→</span>
+                        <span class="wr-es">{{ word.spanish }}</span>
+                    </div>
+                    <div class="wr-stats">
+                        <span class="wr-wrong">{{ word.veces_incorrecta }}×</span>
+                        <div class="wr-bar-wrap">
+                            <div class="wr-bar"
+                                 style="width: {{ word.porcentaje_dominio }}%">
+                            </div>
+                        </div>
+                        <span class="wr-pct">{{ word.porcentaje_dominio }}%</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-rank">
+                <p>Aún no has practicado ninguna palabra.</p>
+                <a href="{{ url_for('main.index') }}"
+                   class="btn btn-primary">Comenzar a practicar</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Palabras más dominadas -->
+        <section class="section">
+            <h2 class="section-title">
+                🏆 Palabras dominadas
+                <span class="section-badge">top 10</span>
+            </h2>
+            {% if palabras_dominadas %}
+            <div class="word-rank-list">
+                {% for word in palabras_dominadas %}
+                <div class="word-rank-row">
+                    <div class="wr-info">
+                        <span class="wr-en">{{ word.english }}</span>
+                        <span class="wr-sep">→</span>
+                        <span class="wr-es">{{ word.spanish }}</span>
+                    </div>
+                    <div class="wr-stats">
+                        <span class="wr-correct">{{ word.veces_correcta }}×</span>
+                        <div class="wr-bar-wrap">
+                            <div class="wr-bar wr-bar-green"
+                                 style="width: {{ word.porcentaje_dominio }}%">
+                            </div>
+                        </div>
+                        <span class="wr-pct">{{ word.porcentaje_dominio }}%</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-rank">
+                <p>Aún no tienes palabras con 80% o más de dominio.</p>
+            </div>
+            {% endif %}
+        </section>
+
+    </div>
+
+    <!-- Historial de sesiones -->
+    <section class="section">
+        <h2 class="section-title">🕐 Historial de sesiones recientes</h2>
+        {% if sesiones_recientes %}
+        <div class="session-table-wrap">
+            <table class="session-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Biblioteca</th>
+                        <th>Practicadas</th>
+                        <th>Correctas</th>
+                        <th>Incorrectas</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in sesiones_recientes %}
+                    <tr>
+                        <td class="td-date">{{ s.fecha }}</td>
+                        <td class="td-lib">{{ s.biblioteca }}</td>
+                        <td class="td-center">{{ s.total }}</td>
+                        <td class="td-correct">{{ s.correctas }}</td>
+                        <td class="td-wrong">{{ s.incorrectas }}</td>
+                        <td>
+                            <div class="session-bar-wrap">
+                                <div class="session-bar
+                                    {% if s.porcentaje >= 80 %}sb-green
+                                    {% elif s.porcentaje >= 50 %}sb-yellow
+                                    {% else %}sb-red{% endif %}"
+                                     style="width: {{ s.porcentaje }}%">
+                                </div>
+                                <span class="session-pct">{{ s.porcentaje }}%</span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-rank">
+            <p>No hay sesiones registradas todavía.</p>
+        </div>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}
