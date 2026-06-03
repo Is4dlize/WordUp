@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block title %}Resumen — {{ summary.library_nombre }} — WordUp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="summary-page">
+
+    <h1 class="summary-title">
+        {% if summary.porcentaje >= 80 %}🎉
+        {% elif summary.porcentaje >= 50 %}👍
+        {% else %}💪{% endif %}
+        Sesión completada
+    </h1>
+    <p class="summary-library">{{ summary.library_nombre }}</p>
+
+    <!-- Mensaje según rendimiento -->
+    <p class="summary-msg">
+        {% if summary.porcentaje >= 80 %}
+            ¡Excelente! Dominaste la mayoría de las tarjetas.
+        {% elif summary.porcentaje >= 50 %}
+            Buen trabajo. Sigue practicando para mejorar.
+        {% elif summary.total == 0 %}
+            No respondiste ninguna tarjeta en esta sesión.
+        {% else %}
+            No te rindas, la práctica constante marca la diferencia.
+        {% endif %}
+    </p>
+
+    <!-- Círculo de puntuación -->
+    <div class="summary-score">
+        <div class="score-circle
+            {% if summary.porcentaje >= 80 %}score-great
+            {% elif summary.porcentaje >= 50 %}score-ok
+            {% else %}score-low{% endif %}">
+            <span class="score-number">{{ summary.porcentaje }}%</span>
+            <span class="score-label">aciertos</span>
+        </div>
+    </div>
+
+    <!-- Desglose -->
+    <div class="summary-grid">
+        <div class="summary-stat">
+            <span class="stat-value stat-green">{{ summary.correctas }}</span>
+            <span class="stat-label">correctas</span>
+        </div>
+        <div class="summary-stat">
+            <span class="stat-value stat-red">{{ summary.incorrectas }}</span>
+            <span class="stat-label">incorrectas</span>
+        </div>
+        <div class="summary-stat">
+            <span class="stat-value">{{ summary.total }}</span>
+            <span class="stat-label">practicadas</span>
+        </div>
+    </div>
+
+    <!-- Progreso general de la biblioteca -->
+    <div class="library-progress">
+        <p class="progress-title">Progreso en {{ summary.library_nombre }}</p>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar"
+                 style="width: {{ summary.dominio }}%"></div>
+        </div>
+        <p class="progress-sub">
+            {{ summary.dominio }}% dominio general &middot;
+            {{ summary.dominadas }} palabras dominadas (&ge;80%)
+        </p>
+    </div>
+
+    <!-- Acciones principales -->
+    <div class="summary-actions">
+        <a href="{{ url_for('quiz.start', library_id=summary.library_id) }}"
+           class="btn btn-primary">
+            🔁 Practicar de nuevo
+        </a>
+        <a href="{{ url_for('main.library_detail', library_id=summary.library_id) }}"
+           class="btn btn-outline">
+            📊 Ver detalle
+        </a>
+        <a href="{{ url_for('main.index') }}" class="btn btn-secondary">
+            🏠 Inicio
+        </a>
+    </div>
+
+    <!-- Exportar progreso -->
+    <a href="{{ url_for('main.export_progress') }}"
+       class="btn btn-export">
+        ⬇ Exportar progreso (JSON)
+    </a>
+
+</div>
+{% endblock %}

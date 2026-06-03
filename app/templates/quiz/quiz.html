@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block title %}Quiz — {{ library.nombre }} — WordUp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="quiz-page">
+
+    <!-- Encabezado -->
+    <div class="quiz-header">
+        <a href="{{ url_for('main.index') }}" class="back-link">← Salir</a>
+        <div class="quiz-info">
+            <span class="quiz-library">{{ library.nombre }}</span>
+            <span class="quiz-progress">
+                Tarjeta {{ card.card_num }} de {{ card.total }}
+            </span>
+        </div>
+        <div class="quiz-score">
+            <span class="score-correct">✅ {{ correctas }}</span>
+            <span class="score-wrong">❌ {{ incorrectas }}</span>
+        </div>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="progress-bar-wrap">
+        <div class="progress-bar"
+             style="width: {{ (card.card_num / card.total * 100) | round }}%">
+        </div>
+    </div>
+
+    <!-- Flashcard -->
+    <div class="flashcard-container">
+        <div class="flashcard" id="flashcard">
+
+            <!-- Frente -->
+            <div class="flashcard-front">
+                {% if card.categoria %}
+                    <span class="card-tag">{{ card.categoria }}</span>
+                {% endif %}
+                <p class="card-word">{{ card.english }}</p>
+                <p class="card-hint">Haz clic o presiona <span class="kbd">Espacio</span></p>
+                <div class="dominio-indicator">
+                    <div class="dominio-fill"
+                         style="width: {{ card.dominio }}%"></div>
+                </div>
+            </div>
+
+            <!-- Reverso -->
+            <div class="flashcard-back">
+                {% if card.categoria %}
+                    <span class="card-tag">{{ card.categoria }}</span>
+                {% endif %}
+                <p class="card-label">Significado</p>
+                <p class="card-word">{{ card.spanish }}</p>
+                <p class="card-english-hint">{{ card.english }}</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Botones visuales (disparan el JS que anima y luego envía) -->
+    <div class="answer-buttons" id="answerButtons" style="display:none;">
+        <button type="button" class="btn-answer btn-wrong" id="btnWrong">
+            ❌ No la sabía
+        </button>
+        <button type="button" class="btn-answer btn-correct" id="btnCorrect">
+            ✅ La sabía
+        </button>
+    </div>
+
+    <!-- Formularios ocultos: el JS los envía después de la animación -->
+    <form id="formWrong"   method="POST" action="{{ url_for('quiz.answer') }}" style="display:none;">
+        <input type="hidden" name="word_id" value="{{ card.word_id }}">
+        <input type="hidden" name="correct" value="0">
+    </form>
+    <form id="formCorrect" method="POST" action="{{ url_for('quiz.answer') }}" style="display:none;">
+        <input type="hidden" name="word_id" value="{{ card.word_id }}">
+        <input type="hidden" name="correct" value="1">
+    </form>
+
+    <!-- Hints -->
+    <p class="flip-hint" id="flipHint">
+        Haz clic en la tarjeta o presiona <span class="kbd">Espacio</span> para revelar
+    </p>
+    <p class="kbd-hint" id="kbdHint" style="display: block; visibility: hidden;">
+        ← No la sabía &nbsp;|&nbsp; → La sabía
+    </p>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

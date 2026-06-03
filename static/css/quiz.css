@@ -1,0 +1,400 @@
+/* =========================================================
+   WordUp — Estilos del quiz y resumen
+   Fase 7: flip mejorado, animaciones shake/bounce/slide,
+           navegación por teclado, resumen con exportar
+   ========================================================= */
+
+/* --- Página del quiz --- */
+.quiz-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-top: 1rem;
+}
+
+/* --- Encabezado del quiz --- */
+.quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.quiz-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+}
+.quiz-library {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--color-primary);
+}
+.quiz-progress {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+}
+.quiz-score {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.score-correct { color: #059669; }
+.score-wrong   { color: #DC2626; }
+
+/* --- Barra de progreso --- */
+.progress-bar-wrap {
+    width: 100%;
+    height: 6px;
+    background-color: var(--color-border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+.progress-bar {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    min-width: 4px;
+}
+
+/* --- Contenedor de la flashcard --- */
+.flashcard-container {
+    perspective: 1200px;
+    width: 100%;
+    height: 280px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- Flashcard con flip 3D --- */
+.flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    border-radius: 18px;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+/* ---- Animación de entrada (slide-in desde abajo) ---- */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.flashcard.slide-in {
+    animation: slideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---- Animación correcto (bounce hacia arriba) ---- */
+@keyframes bounceOut {
+    0%   { transform: rotateY(180deg) translateY(0) scale(1); opacity: 1; }
+    40%  { transform: rotateY(180deg) translateY(-18px) scale(1.04); }
+    70%  { transform: rotateY(180deg) translateY(-8px) scale(1.02); }
+    100% { transform: rotateY(180deg) translateY(-40px) scale(0.95); opacity: 0; }
+}
+.flashcard.bounce-out {
+    animation: bounceOut 0.45s ease-in forwards;
+}
+
+/* ---- Animación incorrecto (shake horizontal) ---- */
+@keyframes shakeOut {
+    0%   { transform: rotateY(180deg) translateX(0); }
+    15%  { transform: rotateY(180deg) translateX(-12px); }
+    30%  { transform: rotateY(180deg) translateX(10px); }
+    45%  { transform: rotateY(180deg) translateX(-8px); }
+    60%  { transform: rotateY(180deg) translateX(6px); }
+    75%  { transform: rotateY(180deg) translateX(-4px); }
+    90%  { transform: rotateY(180deg) translateX(2px); opacity: 1; }
+    100% { transform: rotateY(180deg) translateX(40px); opacity: 0; }
+}
+.flashcard.shake-out {
+    animation: shakeOut 0.5s ease-in forwards;
+}
+
+/* --- Caras de la tarjeta --- */
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.flashcard-front {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+}
+
+.flashcard-back {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    transform: rotateY(180deg);
+    color: white;
+}
+
+/* --- Contenido de tarjetas --- */
+.card-tag {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    background-color: #EDE9FE;
+    color: #5B21B6;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.flashcard-back .card-tag {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+}
+.card-word {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+.flashcard-back .card-word { color: white; }
+
+.card-hint {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    margin-top: 0.5rem;
+}
+.card-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.card-english-hint {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+/* Indicador de dominio en la tarjeta */
+.dominio-indicator {
+    width: calc(100% - 4rem);
+    height: 4px;
+    background-color: var(--color-border);
+    border-radius: 2px;
+    overflow: hidden;
+    position: absolute;
+    bottom: 16px;
+}
+.dominio-fill {
+    height: 100%;
+    background-color: #10B981;
+    border-radius: 2px;
+    min-width: 2px;
+}
+
+/* --- Botones de respuesta --- */
+.answer-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+.btn-answer {
+    flex: 1;
+    max-width: 220px;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+}
+.btn-answer:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.btn-answer:active {
+    transform: translateY(0);
+}
+.btn-correct {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+.btn-wrong {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+/* Hint de teclado */
+.flip-hint,
+.kbd-hint {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    margin-top: 0.25rem;
+}
+.kbd {
+    display: inline-block;
+    background-color: #F3F4F6;
+    border: 1px solid var(--color-border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.78rem;
+    font-family: monospace;
+    color: var(--color-text);
+}
+
+/* --- Página de resumen --- */
+.summary-page {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 1.5rem;
+}
+.summary-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+.summary-library {
+    font-size: 1rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+/* Círculo de puntuación */
+.summary-score {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+.score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 6px solid;
+    animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+.score-great { border-color: #10B981; background-color: #D1FAE5; }
+.score-ok    { border-color: #F59E0B; background-color: #FEF3C7; }
+.score-low   { border-color: #EF4444; background-color: #FEE2E2; }
+
+.score-number {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--color-text);
+}
+.score-label {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Grid de estadísticas */
+.summary-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.summary-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-text);
+}
+.stat-green { color: #059669; }
+.stat-red   { color: #DC2626; }
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+/* Progreso general */
+.library-progress {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.progress-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+.progress-sub {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    margin-top: 0.5rem;
+}
+
+/* Acciones del resumen */
+.summary-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+/* Botón de exportar */
+.btn-export {
+    background-color: #F3F4F6;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    font-size: 0.82rem;
+}
+.btn-export:hover {
+    background-color: #E5E7EB;
+}
+
+/* Mensaje de felicitación según rendimiento */
+.summary-msg {
+    font-size: 1rem;
+    color: var(--color-muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
