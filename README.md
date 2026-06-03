@@ -1,10 +1,10 @@
-# 📚 WordUp — Aprende inglés con tarjetas
+# WordUp — Aprende inglés con tarjetas
 
 > Aplicación web de flashcards para aprender vocabulario en inglés de forma personalizada e inteligente.
 
 ---
 
-## 📌 Descripción del problema que resuelve
+## Descripción del problema que resuelve
 
 Aprender vocabulario en un idioma extranjero es una de las tareas más repetitivas y difíciles del proceso de aprendizaje. La mayoría de las personas que estudian inglés por su cuenta no cuentan con una herramienta personalizada que les permita:
 
@@ -16,13 +16,13 @@ Las aplicaciones existentes ofrecen vocabulario predefinido sin posibilidad de p
 
 ---
 
-## 🎯 Objetivo general de la solución
+## Objetivo general de la solución
 
 Desarrollar una aplicación web en Python con Flask que permita a cualquier persona que aprende inglés seleccionar su nivel, practicar vocabulario mediante flashcards inteligentes, gestionar su propia biblioteca de palabras y visualizar su progreso de forma independiente por cada biblioteca.
 
 ---
 
-## ✨ Funcionalidades principales
+## Funcionalidades principales
 
 - **4 bibliotecas de vocabulario independientes**
   - Básico (A1-A2): 50 palabras esenciales del día a día
@@ -54,7 +54,7 @@ Desarrollar una aplicación web en Python con Flask que permita a cualquier pers
 
 ---
 
-## 🛠️ Tecnologías utilizadas
+## Tecnologías utilizadas
 
 | Componente | Tecnología |
 |---|---|
@@ -69,7 +69,7 @@ Desarrollar una aplicación web en Python con Flask que permita a cualquier pers
 
 ---
 
-## ⚙️ Instrucciones de instalación
+## Instrucciones de instalación
 
 **Requisitos previos:** Python 3.10 o superior instalado en el sistema.
 
@@ -116,7 +116,7 @@ python -m pytest tests/ -v
 
 ---
 
-## 📁 Estructura general del repositorio
+## Estructura general del repositorio
 
 ```
 wordup/
@@ -170,57 +170,53 @@ wordup/
 
 ---
 
-## 🖼️ Ejemplos de uso y capturas
+## Ejemplos de uso y capturas
 
 ### Pantalla de inicio — selección de biblioteca
 
 <!-- CAPTURA 1: Toma una captura de http://localhost:5000 mostrando las 4 tarjetas de biblioteca -->
 <!-- Guarda la imagen en documentation/ y reemplaza la línea de abajo -->
-> 📷 *Captura pendiente — pantalla de inicio con las 4 bibliotecas*
+![Pantalla de inicio](documentation/captura_inicio.png)
 
 ---
 
 ### Quiz de flashcards — frente de la tarjeta
 
 <!-- CAPTURA 2: Toma una captura del quiz con la tarjeta en el frente (palabra en inglés visible) -->
-> 📷 *Captura pendiente — tarjeta mostrando la palabra en inglés*
+![Quiz frente](documentation/captura_quiz.png)
 
 ---
 
 ### Quiz de flashcards — reverso de la tarjeta
 
 <!-- CAPTURA 3: Toma una captura del quiz con la tarjeta volteada (significado visible) y los botones de respuesta -->
-> 📷 *Captura pendiente — tarjeta volteada con significado y botones de respuesta*
+![Quiz reverso](documentation/captura_quiz_reverso.png)
 
 ---
 
 ### Resumen de sesión
 
 <!-- CAPTURA 4: Toma una captura de la pantalla de resumen después de completar un quiz -->
-> 📷 *Captura pendiente — resumen al finalizar el quiz con porcentaje de aciertos*
+![Resumen de sesión](documentation/captura_resumen.png)
 
 ---
 
 ### Gestión de palabras personales
 
 <!-- CAPTURA 5: Toma una captura de /words/ con algunas palabras agregadas -->
-> 📷 *Captura pendiente — lista de palabras personales con barras de dominio*
+![Gestión de palabras](documentation/captura_gestion_palabras.png)
 
 ---
 
 ### Panel de estadísticas
 
 <!-- CAPTURA 6: Toma una captura de /stats/ después de haber practicado varias sesiones -->
-> 📷 *Captura pendiente — panel de estadísticas con dominio por biblioteca e historial*
+![Estadísticas](documentation/estadisticas1.png)
+![Estadísticas detalle](documentation/estadisticas2.png)
+![Historial de sesiones](documentation/estadisticas3.png)
 
 ---
 
-### Detalle de biblioteca
-
-<!-- CAPTURA 7: Toma una captura de /library/1 mostrando las palabras y el historial -->
-> 📷 *Captura pendiente — página de detalle de la biblioteca Básico*
-
----
 
 ### Atajos de teclado durante el quiz
 
@@ -236,19 +232,19 @@ wordup/
 
 El proyecto está **completamente funcional** con todas las características implementadas:
 
-- ✅ 4 bibliotecas de vocabulario (3 predefinidas + 1 personal)
-- ✅ Quiz de flashcards con animaciones y navegación por teclado
-- ✅ CRUD completo de palabras personales con búsqueda
-- ✅ Seguimiento de dominio por palabra y por biblioteca
-- ✅ Panel de estadísticas global con historial de sesiones
-- ✅ Hilo de concurrencia para recálculo de estadísticas
-- ✅ Exportación de progreso en JSON
-- ✅ 17 pruebas automatizadas con pytest
-- ✅ Páginas de error 404 y 500
+- 4 bibliotecas de vocabulario (3 predefinidas + 1 personal)
+- Quiz de flashcards con animaciones y navegación por teclado
+- CRUD completo de palabras personales con búsqueda
+- Seguimiento de dominio por palabra y por biblioteca
+- Panel de estadísticas global con historial de sesiones
+- Hilo de concurrencia para recálculo de estadísticas
+- Exportación de progreso en JSON
+- 17 pruebas automatizadas con pytest
+- Páginas de error 404 y 500
 
 ---
 
-## 🔮 Posibles mejoras futuras
+## Posibles mejoras futuras
 
 - **Múltiples usuarios** con sistema de autenticación (registro e inicio de sesión)
 - **Algoritmo SM-2** de repetición espaciada para optimizar los intervalos de repaso
@@ -260,7 +256,7 @@ El proyecto está **completamente funcional** con todas las características imp
 
 ---
 
-## 📄 Documentación académica
+## Documentación académica
 
 El informe técnico completo, incluyendo justificación de patrones de diseño, cumplimiento de temas del curso y uso de agentes de IA, se encuentra en:
 
