@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WordUp{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('main.index') }}" class="navbar-brand">
+            📚 WordUp
+        </a>
+        <ul class="navbar-links">
+            <li>
+                <a href="{{ url_for('main.index') }}"
+                   class="{{ 'active' if request.endpoint == 'main.index' else '' }}">
+                   Inicio
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('words.list_words') }}"
+                   class="{{ 'active' if request.endpoint and 'words' in request.endpoint else '' }}">
+                   Mis palabras
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('stats.overview') }}"
+                   class="{{ 'active' if request.endpoint and 'stats' in request.endpoint else '' }}">
+                   Estadísticas
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>WordUp &mdash; Aprende inglés con tarjetas</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+/* =========================================================
+   WordUp — Estilos principales
+   Fase 6: estilos globales mejorados, navbar activo,
+           botón outline, alertas globales
+   ========================================================= */
+
+/* --- Variables globales --- */
+:root {
+    --color-primary:   #4F46E5;
+    --color-secondary: #10B981;
+    --color-bg:        #F9FAFB;
+    --color-surface:   #FFFFFF;
+    --color-text:      #111827;
+    --color-muted:     #6B7280;
+    --color-border:    #E5E7EB;
+    --radius:          12px;
+    --shadow:          0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* --- Reset básico --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+}
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+.navbar-links a {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+.navbar-links a:hover {
+    color: var(--color-primary);
+}
+/* Clase activa: resalta el enlace de la página actual */
+.navbar-links a.active {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom-color: var(--color-primary);
+}
+
+/* --- Contenedor principal --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    flex: 1;
+}
+
+/* --- Alertas globales --- */
+.alert {
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.alert-success {
+    background-color: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #6EE7B7;
+}
+.alert-error {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+/* --- Hero (pantalla de inicio) --- */
+.hero {
+    text-align: center;
+    padding: 3rem 0 2rem;
+}
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+}
+.hero-desc {
+    font-size: 1rem;
+    color: var(--color-muted);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+}
+
+/* --- Grid de tarjetas de biblioteca --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+.card-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+.card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+.card p {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+}
+
+/* Barra de progreso en tarjetas */
+.card-progress-wrap {
+    width: 100%;
+    height: 5px;
+    background-color: var(--color-border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0.5rem 0 0.25rem;
+}
+.card-progress-bar {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    min-width: 2px;
+    transition: width 0.4s;
+}
+.card-stats {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+}
+.card-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- Botones --- */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+}
+.btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: #fff;
+}
+/* Botón de contorno: fondo transparente con borde */
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1.5px solid var(--color-primary);
+}
+.btn-outline:hover {
+    background-color: #EEF2FF;
+}
+/* Botón desactivado */
+.btn-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* --- Enlace de volver --- */
+.back-link {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+}
+.back-link:hover { color: var(--color-primary); }
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
