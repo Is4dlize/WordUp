@@ -1,0 +1,164 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ library.nombre }} — WordUp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/library.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Encabezado de la biblioteca -->
+<div class="lib-header">
+    <div class="lib-header-left">
+        <a href="{{ url_for('main.index') }}" class="back-link">← Inicio</a>
+        <h1 class="lib-title">
+            {% if library.nombre == 'Básico' %}🟢
+            {% elif library.nombre == 'Intermedio' %}🟡
+            {% elif library.nombre == 'Avanzado' %}🔴
+            {% else %}⭐{% endif %}
+            {{ library.nombre }}
+        </h1>
+        <p class="lib-desc">{{ library.descripcion }}</p>
+    </div>
+    <a href="{{ url_for('quiz.start', library_id=library.id) }}"
+       class="btn btn-primary btn-lg
+              {{ 'btn-disabled' if stats.get('total', 0) == 0 else '' }}">
+        ▶ Practicar ahora
+    </a>
+</div>
+
+<!-- Tarjetas de estadísticas -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-icon">📝</span>
+        <span class="stat-num">{{ stats.get('total', 0) }}</span>
+        <span class="stat-lbl">palabras totales</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">✅</span>
+        <span class="stat-num stat-green">{{ stats.get('dominadas', 0) }}</span>
+        <span class="stat-lbl">dominadas (&ge;80%)</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">📊</span>
+        <span class="stat-num">{{ stats.get('dominio', 0.0) }}%</span>
+        <span class="stat-lbl">dominio promedio</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-icon">🎯</span>
+        <span class="stat-num">{{ sessions | length }}</span>
+        <span class="stat-lbl">sesiones realizadas</span>
+    </div>
+</div>
+
+<!-- Barra de dominio general -->
+<div class="dominio-section">
+    <div class="dominio-label-row">
+        <span class="dominio-title">Progreso general</span>
+        <span class="dominio-pct">{{ stats.get('dominio', 0.0) }}%</span>
+    </div>
+    <div class="dominio-track">
+        <div class="dominio-fill-large"
+             style="width: {{ stats.get('dominio', 0.0) }}%"></div>
+    </div>
+    <div class="dominio-legend">
+        <span>0%</span>
+        <span>Dominado (&ge;80%)</span>
+        <span>100%</span>
+    </div>
+</div>
+
+<div class="lib-body">
+
+    <!-- Lista de palabras -->
+    <div class="lib-words-section">
+        <h2 class="section-title">
+            Palabras
+            <span class="section-count">{{ words | length }}</span>
+        </h2>
+
+        {% if words %}
+        <!-- Desglose por categoría -->
+        {% if categorias %}
+        <div class="cat-chips">
+            {% for cat, count in categorias.items() | sort %}
+            <span class="cat-chip">{{ cat }} <strong>{{ count }}</strong></span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="words-list">
+            {% for word in words %}
+            <div class="word-row">
+                <div class="word-info">
+                    <span class="word-en">{{ word.english }}</span>
+                    <span class="word-arrow">→</span>
+                    <span class="word-es">{{ word.spanish }}</span>
+                    {% if word.categoria %}
+                    <span class="word-cat">{{ word.categoria }}</span>
+                    {% endif %}
+                </div>
+                <div class="word-dominio">
+                    <div class="mini-bar-wrap">
+                        <div class="mini-bar"
+                             style="width: {{ word.porcentaje_dominio }}%"
+                             title="{{ word.porcentaje_dominio }}% dominio">
+                        </div>
+                    </div>
+                    <span class="mini-pct">{{ word.porcentaje_dominio }}%</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-words">
+            <p>Esta biblioteca no tiene palabras todavía.</p>
+            {% if library.tipo == 'usuario' %}
+            <a href="{{ url_for('words.add_word') }}"
+               class="btn btn-primary">Agregar palabras</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Historial de sesiones -->
+    <div class="lib-sessions-section">
+        <h2 class="section-title">Historial de sesiones</h2>
+
+        {% if sessions %}
+        <div class="sessions-list">
+            {% for s in sessions %}
+            <div class="session-row">
+                <div class="session-date">
+                    {{ s.fecha.strftime('%d/%m/%Y %H:%M') }}
+                </div>
+                <div class="session-result">
+                    <span class="s-correct">✅ {{ s.correctas }}</span>
+                    <span class="s-wrong">❌ {{ s.incorrectas }}</span>
+                    <span class="s-total">/ {{ s.total_cards }}</span>
+                </div>
+                <div class="session-pct-wrap">
+                    <div class="session-pct-bar"
+                         style="width: {{ s.porcentaje() }}%"
+                         title="{{ s.porcentaje() }}%">
+                    </div>
+                    <span class="session-pct-lbl">{{ s.porcentaje() }}%</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-sessions">
+            <p>Aún no has practicado esta biblioteca.</p>
+            <a href="{{ url_for('quiz.start', library_id=library.id) }}"
+               class="btn btn-primary
+                      {{ 'btn-disabled' if stats.get('total', 0) == 0 else '' }}">
+                Comenzar primera sesión
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+</div><!-- .lib-body -->
+{% endblock %}
