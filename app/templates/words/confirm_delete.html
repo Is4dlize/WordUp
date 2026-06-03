@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% block title %}Eliminar palabra — WordUp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/words.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="form-page">
+
+    <div class="form-header">
+        <a href="{{ url_for('words.list_words') }}" class="back-link">← Mis palabras</a>
+        <h1 class="page-title">🗑️ Eliminar palabra</h1>
+    </div>
+
+    <div class="form-card confirm-card">
+        <p class="confirm-msg">
+            ¿Estás seguro de que quieres eliminar esta palabra?
+            Esta acción no se puede deshacer.
+        </p>
+
+        <div class="confirm-word">
+            <span class="confirm-english">{{ word.english }}</span>
+            <span class="confirm-arrow">→</span>
+            <span class="confirm-spanish">{{ word.spanish }}</span>
+        </div>
+
+        {% if word.veces_correcta + word.veces_incorrecta > 0 %}
+        <p class="confirm-warn">
+            ⚠️ Esta palabra tiene historial de práctica
+            ({{ word.veces_correcta + word.veces_incorrecta }} veces practicada).
+            También se eliminará ese progreso.
+        </p>
+        {% endif %}
+
+        <div class="form-actions">
+            <a href="{{ url_for('words.list_words') }}"
+               class="btn btn-secondary">Cancelar</a>
+            <form method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-danger">
+                    Sí, eliminar
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {% if action == 'edit' %}Editar palabra{% else %}Agregar palabra{% endif %} — WordUp
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/words.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="form-page">
+
+    <div class="form-header">
+        <a href="{{ url_for('words.list_words') }}" class="back-link">← Mis palabras</a>
+        <h1 class="page-title">
+            {% if action == 'edit' %}
+                ✏️ Editar palabra
+            {% else %}
+                + Agregar palabra
+            {% endif %}
+        </h1>
+    </div>
+
+    <!-- Mensajes flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="form-card">
+        <form method="POST">
+            <!-- Campo: inglés -->
+            <div class="form-group">
+                <label for="english" class="form-label">
+                    Palabra en inglés <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="english"
+                    name="english"
+                    class="form-input"
+                    placeholder="Ej: resilient"
+                    value="{{ word.english if word else '' }}"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <!-- Campo: español -->
+            <div class="form-group">
+                <label for="spanish" class="form-label">
+                    Significado en español <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="spanish"
+                    name="spanish"
+                    class="form-input"
+                    placeholder="Ej: resiliente"
+                    value="{{ word.spanish if word else '' }}"
+                    required
+                >
+            </div>
+
+            <!-- Campo: categoría (opcional) -->
+            <div class="form-group">
+                <label for="categoria" class="form-label">
+                    Categoría <span class="optional">(opcional)</span>
+                </label>
+                <select id="categoria" name="categoria" class="form-input">
+                    <option value="">Sin categoría</option>
+                    {% set cats = ['adjetivo', 'adverbio', 'conector',
+                                   'expresión', 'sustantivo', 'verbo', 'otro'] %}
+                    {% for cat in cats %}
+                        <option value="{{ cat }}"
+                            {{ 'selected' if word and word.categoria == cat else '' }}>
+                            {{ cat | capitalize }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Si es edición, mostramos el historial -->
+            {% if action == 'edit' and word %}
+            <div class="edit-stats">
+                <span>✅ {{ word.veces_correcta }} acertadas</span>
+                <span>❌ {{ word.veces_incorrecta }} falladas</span>
+                <span>📊 {{ word.porcentaje_dominio }}% dominio</span>
+            </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <a href="{{ url_for('words.list_words') }}"
+                   class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">
+                    {% if action == 'edit' %}Guardar cambios{% else %}Agregar{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

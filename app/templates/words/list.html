@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block title %}Mis palabras — WordUp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/words.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">⭐ Mis palabras</h1>
+        <p class="page-sub">{{ total }} palabra{{ 's' if total != 1 else '' }} en tu biblioteca personal</p>
+    </div>
+    <a href="{{ url_for('words.add_word') }}" class="btn btn-primary">
+        + Agregar palabra
+    </a>
+</div>
+
+<!-- Mensajes flash (éxito / error) -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<!-- Buscador -->
+<form class="search-form" method="GET" action="{{ url_for('words.list_words') }}">
+    <input
+        type="text"
+        name="q"
+        class="search-input"
+        placeholder="Buscar en inglés o español..."
+        value="{{ query }}"
+        autocomplete="off"
+    >
+    {% if query %}
+        <a href="{{ url_for('words.list_words') }}" class="btn btn-secondary">Limpiar</a>
+    {% endif %}
+</form>
+
+{% if query %}
+    <p class="search-result">
+        {{ words|length }} resultado{{ 's' if words|length != 1 else '' }}
+        para <strong>"{{ query }}"</strong>
+    </p>
+{% endif %}
+
+<!-- Tabla de palabras -->
+{% if words %}
+<div class="table-wrapper">
+    <table class="words-table">
+        <thead>
+            <tr>
+                <th>Inglés</th>
+                <th>Español</th>
+                <th>Categoría</th>
+                <th>Dominio</th>
+                <th>Practicadas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for word in words %}
+            <tr>
+                <td class="word-english">{{ word.english }}</td>
+                <td class="word-spanish">{{ word.spanish }}</td>
+                <td>
+                    {% if word.categoria %}
+                        <span class="tag">{{ word.categoria }}</span>
+                    {% else %}
+                        <span class="no-data">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="dominio-bar-wrap">
+                        <div class="dominio-bar"
+                             style="width: {{ word.porcentaje_dominio }}%"
+                             title="{{ word.porcentaje_dominio }}%">
+                        </div>
+                        <span class="dominio-label">{{ word.porcentaje_dominio }}%</span>
+                    </div>
+                </td>
+                <td class="practicadas">
+                    {{ word.veces_correcta + word.veces_incorrecta }}
+                </td>
+                <td class="actions">
+                    <a href="{{ url_for('words.edit_word', word_id=word.id) }}"
+                       class="btn-action btn-edit" title="Editar">✏️</a>
+                    <a href="{{ url_for('words.delete_word', word_id=word.id) }}"
+                       class="btn-action btn-delete" title="Eliminar">🗑️</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+<!-- Estado vacío -->
+<div class="empty-state">
+    {% if query %}
+        <p>No se encontraron palabras para <strong>"{{ query }}"</strong>.</p>
+        <a href="{{ url_for('words.list_words') }}" class="btn btn-secondary">Ver todas</a>
+    {% else %}
+        <p>Aún no tienes palabras en tu biblioteca personal.</p>
+        <a href="{{ url_for('words.add_word') }}" class="btn btn-primary">
+            Agregar tu primera palabra
+        </a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}
